@@ -16,17 +16,17 @@ public class AdminPanelPage {
         this.driver = driver;
     }
 
-    @FindBy(xpath ="//div[contains(@class,'admin-sidebar')]//button[2]")
+    @FindBy(xpath ="//div[contains(@class,'admin-sidebar')]//button[4]")
     WebElement groupButton;
 
     @FindBy(xpath = "//button[normalize-space()='+ Create New Group']")
     WebElement createNewGroupButton;
 
     @FindBy(name = "name")
-    WebElement groupName;
+    WebElement newGroupName;
 
     @FindBy(name = "description")
-    WebElement groupDescription;
+    WebElement description;
 
     @FindBy(name = "year")
     WebElement groupYear;
@@ -46,5 +46,31 @@ public class AdminPanelPage {
     public void clickGroupButtonTab() {
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(elementToBeClickable(groupButton));
         groupButton.click();
+    }
+
+    public void clickCreateNewGroupButton() {
+        new WebDriverWait(driver,  Duration.ofSeconds(10)).until(elementToBeClickable(createNewGroupButton));
+        createNewGroupButton.click();
+    }
+
+    public void enterGroupName(String groupName) {
+        newGroupName.clear();
+        newGroupName.sendKeys(groupName);
+    }
+
+    public void enterGroupDescription(String groupDescription) {
+        description.click();
+        description.clear();
+        description.sendKeys(groupDescription);
+    }
+
+    public void enterGroupYear(String Year) {
+        groupYear.clear();
+        groupYear.sendKeys(Year);
+    }
+
+    public void enterGroupMaxCapacity(String Capacity) {
+        groupMaxCapacity.clear();
+        groupMaxCapacity.sendKeys(Capacity);
     }
 }

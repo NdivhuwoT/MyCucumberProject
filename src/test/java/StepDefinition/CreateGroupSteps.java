@@ -68,25 +68,35 @@ public class CreateGroupSteps extends Base {
     @And("I click on the create group button")
     public void iClickOnTheCreateGroupButton() {
 
+        adminPanelPage.clickCreateNewGroupButton();
+
     }
 
     @And("I enter group name (.*)$")
     public void iEnterGroupNameGroupName(String groupName) {
+
+        adminPanelPage.enterGroupName(groupName);
 
     }
 
     @And("I enter group description (.*)$")
     public void iEnterGroupDescriptionGroupDescription(String groupDescription) {
 
+        adminPanelPage.enterGroupDescription(groupDescription);
+
     }
 
     @And("I enter year (.*)$")
     public void iEnterYearYear(String year) {
 
+        adminPanelPage.enterGroupYear(year);
+
     }
 
     @And("I enter max capacity (.*)$")
     public void iEnterMaxCapacityMaxCapacity(String maxCapacity) {
+
+        adminPanelPage.enterGroupMaxCapacity(maxCapacity);
 
     }
 
