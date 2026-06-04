@@ -47,15 +47,21 @@ public class CreateGroupSteps extends Base {
     @And("I click on menu")
     public void iClickOnMenu() {
 
+        dashboardPage.clickMenuButton();
+
     }
 
     @And("I click on the admin panel")
     public void iClickOnTheAdminPanel() {
 
+        dashboardPage.clickAdminPanel();
+
     }
 
     @And("I click on the groups tab")
     public void iClickOnTheGroupsTab() {
+
+        adminPanelPage.clickGroupButtonTab();
 
     }
 

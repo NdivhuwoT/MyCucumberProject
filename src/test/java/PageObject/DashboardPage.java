@@ -7,7 +7,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
+import static org.openqa.selenium.support.ui.ExpectedConditions.*;
 
 public class DashboardPage {
 
@@ -20,6 +20,9 @@ public class DashboardPage {
     @FindBy(xpath = "//span[normalize-space()='Menu']")
     WebElement menuButton;
 
+    @FindBy(xpath = "//button[@class='nav-dropdown-item']//span[contains(text(),'Admin Panel')]")
+    WebElement adminPanel;
+
     public void verifyMenuButton() {
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(visibilityOf(menuButton));
         menuButton.isDisplayed();
@@ -27,6 +30,11 @@ public class DashboardPage {
 
     public void clickMenuButton() {
         menuButton.click();
+    }
+
+    public void clickAdminPanel() {
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(elementToBeClickable(adminPanel));
+        adminPanel.click();
     }
 
 

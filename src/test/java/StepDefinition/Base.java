@@ -1,5 +1,6 @@
 package StepDefinition;
 
+import PageObject.AdminPanelPage;
 import PageObject.DashboardPage;
 import PageObject.HomePage;
 import PageObject.LoginPage;
@@ -16,5 +17,6 @@ public class Base {
     HomePage homePage = PageFactory.initElements(driver, HomePage.class);
     LoginPage loginPage = PageFactory.initElements(driver, LoginPage.class);
     DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+    AdminPanelPage adminPanelPage = PageFactory.initElements(driver, AdminPanelPage.class);
 
 }
